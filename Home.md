@@ -9,3 +9,7 @@ An Argos device captures facial, speech, and voice data from a subject. This dat
 * Python and R used in the client end to process data 
 * Tensorflow used for training custom models (Gender and Demographic detection)
 * Amazon Web Services to train and create tensorflow models to run on the Vision Kit
+
+# Architecture
+![](https://i.imgur.com/p1LNKEj.png)
+### For Architecture detail, visit the [Architecture page](https://github.com/ritwikbiswas/argos/wiki/Architecture/_edit) in the wiki.
