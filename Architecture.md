@@ -58,7 +58,7 @@ For example, the retrained model uses _~600 male faces_ and _~600 female faces_ 
         --architecture="${ARCHITECTURE}" \
         --image_dir=tf_files/gender_pics
 
-This model only yield an accuracy of **84.4%** on the validation set, but further tuning the hyperparameters may increase the performance
+This model only yield an accuracy of **84.4%** on the validation set, but further tuning the hyperparameters may increase the performance.
 
 #### Compiling the Model
 Finally, before the script can be run from the Vision Bonnet, it must be compiled into a `binaryproto` format by a bonnet model compiler. This compiled version of the model can run on natively on the Vision Bonnet chip for real time classification based on real-time camera input. For example, the call for the compilation of the gender classifier looks like:
