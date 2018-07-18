@@ -30,10 +30,14 @@ The client codebase consists of multiple Python and R scripts designed for vario
 ![](https://i.imgur.com/aHLtszM.png)
 
 ## AWS Instance
+Custom models were trained and compiled on an AWS [Elastic Cloud Compute (EC2)](https://aws.amazon.com/ec2/) instance. Tensorflow requires training to be done on a linux machine. 
 ### EC2 Instance Details
-blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah
+The EC2 instance used was a `t2.micro` which has **1 vCPU** and **1 GB** of ram. ECS T2 instances supports high CPU [Burstable Performance](https://aws.amazon.com/ec2/instance-types/#burst) which supports the necessary workload required for training custom models.
 ### Transfer Learning  
+For the purposes of the models used on the vision kit we used transfer learning on the popular [MobileNetV2](https://ai.googleblog.com/2017/06/mobilenets-open-source-models-for.html) to retrain the bottleneck layer for the specific classification of each model.
 #### Mobile Net
+MobileNet is a Convulational Neural Network Model designed by Google designed for running on mobile devices or embedded applications. The network is low powered, low latency to meet resource constraints of devices like the Vision Kit. The basic network has 30 layers and for more information you can read about it [here](https://ai.googleblog.com/2017/06/mobilenets-open-source-models-for.html).
+![MobileNet Architecture](https://i.imgur.com/NW4zQUZ.png)
 #### Retraining the Bottleneck Layer
 #### Compiling the Model
 blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah
