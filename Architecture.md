@@ -20,7 +20,7 @@ The Vision Bonnet is an image processing accelerator with a [Movidius VP2 Chip](
 ### Joy Detection Code 
 For detecting the subject emotion, the Raspberry Pi's camera image is run through a [face detection model](https://github.com/google/aiyprojects-raspbian/blob/aiyprojects/src/aiy/vision/models/face_detection.py). This model generates a bounding box on a detected face and generates a joy score between 0 and 1 (ranging from frown-0 to smile-1). This model was pretrained, compiled, and loaded with the vision kit.
 ### Custom Models
-blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah
+So far the system supports two custom models for detection gender and demographic based on the camera image. These models were custom trained on the EC2 instance and loaded onto the pi for usage. The process is described in much more detailed in [the EC2 section below](https://github.com/ritwikbiswas/argos/wiki/Architecture#aws-instance).
 ### Consolidated scripts
 blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah
 
