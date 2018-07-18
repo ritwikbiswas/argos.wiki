@@ -58,6 +58,16 @@ For example, the retrained model uses _~600 male faces_ and _~600 female faces_ 
         --architecture="${ARCHITECTURE}" \
         --image_dir=tf_files/gender_pics
 
-#### Compiling the Model
-blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah
+This model only yield an accuracy of **84.4%** on the validation set, but further tuning the hyperparameters may increase the performance
 
+#### Compiling the Model
+Finally, before the script can be run from the Vision Bonnet, it must be compiled into a `binaryproto` format by a bonnet model compiler. This compiled version of the model can run on natively on the Vision Bonnet chip for real time classification based on real-time camera input. For example, the call for the compilation of the gender classifier looks like:
+
+    ./bonnet_model_compiler.par \
+        --frozen_graph_path=retrained_graph_gender.pb \
+        --output_graph_path=retrained_graph_gender_new.binaryproto \
+        --input_tensor_name=input \
+        --output_tensor_names=final_result \
+        --input_tensor_size=${IMAGE_SIZE}
+
+The newly compiled binaryproto model can be loaded on the Vision Kit via SCP and integrated with a script for data collection.
