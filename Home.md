@@ -12,4 +12,4 @@ An Argos device captures facial, speech, and voice data from a subject. This dat
 
 # Architecture
 ![](https://i.imgur.com/p1LNKEj.png)
-### For Architecture detail, visit the [Architecture page](https://github.com/ritwikbiswas/argos/wiki/Architecture/_edit) in the wiki.
+### For Architecture detail, visit the [Architecture page](https://github.com/ritwikbiswas/argos/wiki/Architecture/) in the wiki.
