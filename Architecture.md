@@ -39,6 +39,25 @@ For the purposes of the models used on the vision kit we used transfer learning 
 MobileNet is a Convulational Neural Network Model designed by Google designed for running on mobile devices or embedded applications. The network is low powered, low latency to meet resource constraints of devices like the Vision Kit. The basic network has 30 layers and for more information you can read about it [here](https://ai.googleblog.com/2017/06/mobilenets-open-source-models-for.html).
 ![MobileNet Architecture](https://i.imgur.com/NW4zQUZ.png)
 #### Retraining the Bottleneck Layer
+The concept of transfer learning is to modify the penultimate layer of MobileNet to classify the intended images. The previous layers of the network distinguish between macro level features that allow image classification in general. 
+
+For example, the retrained model uses _~600 male faces_ and _~600 female faces_ pictures from Google Images. The hyperparameters are tuned for **4000 training steps** with a **learning rate of 0.01**. The input image size of the camera interface is set to 224 by 224 pixels and for the node depth, this model only uses half of the full MobileNet network. The retraining script call looks like :
+
+
+    IMAGE_SIZE=224
+    ARCHITECTURE="mobilenet_0.50_${IMAGE_SIZE}"
+
+    python -m scripts.retrain \
+        --bottleneck_dir=tf_files/bottlenecks \
+        --how_many_training_steps=4000 \
+        --learning_rate=0.1  \
+        --model_dir=tf_files/models/ \
+        --summaries_dir=tf_files/training_summaries/"${ARCHITECTURE}" \
+        --output_graph=tf_files/retrained_graph_gender_2.pb \
+        --output_labels=tf_files/retrained_labels_gender_2.txt \
+        --architecture="${ARCHITECTURE}" \
+        --image_dir=tf_files/gender_pics
+
 #### Compiling the Model
 blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah
 
