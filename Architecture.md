@@ -1,9 +1,9 @@
 ![](https://i.imgur.com/p1LNKEj.png)
 
-## Components
-### 1. Google Vision Kit
-### 2. Client for Data Collection
-### 3. AWS EC2 Instance for training models
+## Components Overview
+### 1. [Google Vision Kit](https://github.com/ritwikbiswas/argos/wiki/Architecture#vision-kit)
+### 2. [Client for Data Collection](https://github.com/ritwikbiswas/argos/wiki/Architecture#client-end)
+### 3. [AWS EC2 Instance for training models](https://github.com/ritwikbiswas/argos/wiki/Architecture#aws-instance)
 
 ## General Architecture
 The Vision Kit collects raw facial data from a subject and send the data to the client machine via an SSH connection. The client machine then processes the data, generating time series and correlated plot data to be viewed by the user. For custom trained model, the client machine collects google image data pertaining to each class and sends the images to an AWS EC2 Instance. These images are used to retrain the last layer of a Convolutional Neural Network (MobileNet) to create the model. The model is then frozen and compiled for the Vision Kit hardware and sent to the Vision Kit to be used for facial data capture.
@@ -22,17 +22,19 @@ For detecting the subject emotion, the Raspberry Pi's camera image is run throug
 ### Custom Models
 So far the system supports two custom models for detection gender and demographic based on the camera image. These models were custom trained on the EC2 instance and loaded onto the pi for usage. The process is described in much more detailed in [the EC2 section below](https://github.com/ritwikbiswas/argos/wiki/Architecture#aws-instance).
 ### Consolidated scripts
-blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah
+The machine learning models are combined and attached to a Camera Interface in a consolidated script. This script writes the data real time to CSV file with a latency of 100ms and SCP transfers the data to the client to be processed and viewed.
 
 ## Client End
 ### Data collection workflow
-blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah
-### Custom Models
-blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah
+The client codebase consists of multiple Python and R scripts designed for various functions ranging from controlling the Vision Kit remotely to processing the data after a collection cycle. The client automatically generates reports of the Facial Emotional data for a given data collection cycle. Some example reports look like:
+![](https://i.imgur.com/aHLtszM.png)
 
 ## AWS Instance
 ### EC2 Instance Details
 blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah
 ### Transfer Learning  
+#### Mobile Net
+#### Retraining the Bottleneck Layer
+#### Compiling the Model
 blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah
 
