@@ -27,7 +27,7 @@ The machine learning models are combined and attached to a Camera Interface in a
 ## Client End
 ### Data collection workflow
 The client codebase consists of multiple Python and R scripts designed for various functions ranging from controlling the Vision Kit remotely to processing the data after a collection cycle. The client automatically generates reports of the Facial Emotional data for a given data collection cycle. Some example reports look like:
-![](https://i.imgur.com/aHLtszM.png)
+![](https://i.imgur.com/J9BuCJk.png)
 
 ## AWS Instance
 Custom models were trained and compiled on an AWS [Elastic Cloud Compute (EC2)](https://aws.amazon.com/ec2/) instance. Tensorflow requires training to be done on a linux machine. 
